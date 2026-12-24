@@ -1,0 +1,2 @@
+<?php
+namespace Database\Seeders;use App\Models\User;use Illuminate\Database\Seeder;use Spatie\Permission\Models\Role;class AdminUserSeeder extends Seeder{public function run():void{$email=env('INITIAL_ADMIN_EMAIL');$password=env('INITIAL_ADMIN_PASSWORD');if(!$email||!$password)return;$user=User::firstOrCreate(['email'=>$email],['name'=>env('INITIAL_ADMIN_NAME','Administrateur principal'),'password'=>$password,'is_active'=>true]);$role=Role::where('name','Super administrateur')->where('guard_name','web')->first();if($role)$user->assignRole($role);}}
