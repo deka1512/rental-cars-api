@@ -28,6 +28,7 @@ La réservation publique collecte le contact client, le véhicule, le mode, les 
 | Méthode | Route | Permission |
 |---|---|---|
 | GET | `/dashboard` | `dashboard.view` |
+| GET | `/fleet/vehicles` et `/fleet/vehicles/{id}` | `fleet.view` |
 | CRUD | `/vehicles` | `fleet.manage` |
 | CRUD | `/customers` | `customers.manage` |
 | CRUD | `/drivers` | `drivers.manage` |
