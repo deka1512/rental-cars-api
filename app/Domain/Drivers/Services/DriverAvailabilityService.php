@@ -1,0 +1,3 @@
+<?php
+namespace App\Domain\Drivers\Services;use App\Models\Driver;use Illuminate\Support\Carbon;use Illuminate\Validation\ValidationException;
+class DriverAvailabilityService{public function assertAvailable(Driver $driver,Carbon $from,Carbon $to):void{$conflict=$driver->assignments()->whereIn('status',['assigned','confirmed','in_progress'])->where('starts_at','<',$to)->where('ends_at','>',$from)->exists();if($driver->status!=='active'||$conflict)throw ValidationException::withMessages(['driver_id'=>'Ce chauffeur est indisponible sur cette période.']);if($driver->license_expires_at&&$driver->license_expires_at->lt(now()->startOfDay()))throw ValidationException::withMessages(['driver_id'=>'Le permis de conduire du chauffeur est expiré.']);}}

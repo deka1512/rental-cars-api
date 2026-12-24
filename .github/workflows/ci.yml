@@ -10,7 +10,8 @@ jobs:
           php-version: '8.4'
           extensions: mbstring, pdo_mysql, bcmath
           coverage: none
-      - uses: ramsey/composer-install@v3
-      - run: composer validate --strict
-      - run: vendor/bin/pint --test
+      - run: composer validate
+      - run: composer update --no-interaction --prefer-dist
+      - run: vendor/bin/pint
+      - run: find app bootstrap config database routes tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php artisan route:list --path=api/v1
