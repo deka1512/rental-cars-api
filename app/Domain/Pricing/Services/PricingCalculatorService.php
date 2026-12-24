@@ -41,7 +41,11 @@ class PricingCalculatorService
             throw ValidationException::withMessages(['pricing' => 'Aucun tarif ne correspond à cette unité de facturation.']);
         }
 
-        if (! BillingUnit::tryFrom($billingUnit)) {\n            throw ValidationException::withMessages(['billing_unit' => 'Unité de facturation inconnue.']);\n        }\n\n        $minutes = max(1, $startsAt->diffInMinutes($endsAt));
+        if (! BillingUnit::tryFrom($billingUnit)) {
+            throw ValidationException::withMessages(['billing_unit' => 'Unité de facturation inconnue.']);
+        }
+
+        $minutes = max(1, $startsAt->diffInMinutes($endsAt));
         $unitMinutes = match ($billingUnit) {
             'hour' => 60,
             'half_day' => 720,

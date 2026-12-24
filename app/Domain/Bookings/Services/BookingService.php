@@ -9,7 +9,8 @@ class BookingService
  public function create(array $data,?int $actor=null):Reservation
  {
   return DB::transaction(function()use($data,$actor){
-   if(!RentalMode::tryFrom($data['rental_mode']))throw ValidationException::withMessages(['rental_mode'=>'Mode de location invalide.']);\n   $startsAt=Carbon::parse($data['starts_at'])->utc();$endsAt=Carbon::parse($data['ends_at'])->utc();
+   if(!RentalMode::tryFrom($data['rental_mode']))throw ValidationException::withMessages(['rental_mode'=>'Mode de location invalide.']);
+   $startsAt=Carbon::parse($data['starts_at'])->utc();$endsAt=Carbon::parse($data['ends_at'])->utc();
    if(!$startsAt->lt($endsAt))throw ValidationException::withMessages(['ends_at'=>'Le retour doit être postérieur au départ.']);
    $customer=Customer::query()->findOrFail($data['customer_id']);$vehicle=Vehicle::query()->lockForUpdate()->findOrFail($data['vehicle_id']);
    $this->availability->assertAvailable($vehicle,$startsAt,$endsAt);
