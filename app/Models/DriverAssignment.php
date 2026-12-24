@@ -1,0 +1,2 @@
+<?php
+namespace App\Models;use Illuminate\Database\Eloquent\Model;use Illuminate\Database\Eloquent\Relations\BelongsTo;class DriverAssignment extends Model{protected $fillable=['driver_id','reservation_id','starts_at','ends_at','status','notes'];protected function casts():array{return ['starts_at'=>'datetime','ends_at'=>'datetime'];}public function driver():BelongsTo{return $this->belongsTo(Driver::class);}public function reservation():BelongsTo{return $this->belongsTo(Reservation::class);}}

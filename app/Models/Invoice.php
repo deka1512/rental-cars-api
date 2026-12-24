@@ -1,0 +1,2 @@
+<?php
+namespace App\Models;use Illuminate\Database\Eloquent\Model;use Illuminate\Database\Eloquent\Relations\BelongsTo;class Invoice extends Model{protected $fillable=['invoice_number','reservation_id','currency_code','subtotal','tax_amount','total_amount','status','issued_at','due_at','file_path'];protected function casts():array{return ['subtotal'=>'decimal:2','tax_amount'=>'decimal:2','total_amount'=>'decimal:2','issued_at'=>'date','due_at'=>'date'];}public function reservation():BelongsTo{return $this->belongsTo(Reservation::class);}}

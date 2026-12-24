@@ -1,0 +1,2 @@
+<?php
+namespace App\Models;use Illuminate\Database\Eloquent\Model;use Illuminate\Database\Eloquent\Relations\BelongsTo;class Contract extends Model{protected $fillable=['contract_number','reservation_id','status','signed_at','document_path','terms_snapshot'];protected function casts():array{return ['signed_at'=>'date','terms_snapshot'=>'array'];}public function reservation():BelongsTo{return $this->belongsTo(Reservation::class);}}
