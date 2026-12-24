@@ -1,6 +1,8 @@
 <?php
 namespace App\Domain\Finance\Services;
 
+use App\Enums\PaymentStatus;
+
 use App\Models\Payment;
 use App\Models\Refund;
 use App\Models\Reservation;
@@ -67,7 +69,7 @@ class PaymentService
                 'amount' => $amount,
                 'payment_method' => $method,
                 'transaction_reference' => $transactionReference,
-                'status' => 'paid',
+                'status' => PaymentStatus::PAID->value,
                 'paid_at' => now(),
                 'received_by' => $actor,
                 'notes' => $notes,

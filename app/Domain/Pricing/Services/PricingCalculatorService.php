@@ -1,6 +1,8 @@
 <?php
 namespace App\Domain\Pricing\Services;
 
+use App\Enums\BillingUnit;
+
 use App\Models\Vehicle;
 use App\Models\VehiclePricingRule;
 use Illuminate\Support\Carbon;
@@ -39,7 +41,7 @@ class PricingCalculatorService
             throw ValidationException::withMessages(['pricing' => 'Aucun tarif ne correspond à cette unité de facturation.']);
         }
 
-        $minutes = max(1, $startsAt->diffInMinutes($endsAt));
+        if (! BillingUnit::tryFrom($billingUnit)) {\n            throw ValidationException::withMessages(['billing_unit' => 'Unité de facturation inconnue.']);\n        }\n\n        $minutes = max(1, $startsAt->diffInMinutes($endsAt));
         $unitMinutes = match ($billingUnit) {
             'hour' => 60,
             'half_day' => 720,

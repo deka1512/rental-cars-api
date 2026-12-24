@@ -1,6 +1,8 @@
 <?php
 namespace App\Domain\Bookings\Services;
 
+use App\Enums\ReservationStatus;
+
 use App\Domain\Fleet\Services\VehicleAvailabilityService;
 use App\Models\Reservation;
 use App\Models\Vehicle;
@@ -26,7 +28,7 @@ class ReservationStatusService
         return DB::transaction(function () use ($reservation, $next, $actor, $reason) {
             $locked = Reservation::query()->lockForUpdate()->findOrFail($reservation->id);
 
-            if (! in_array($next, self::TRANSITIONS[$locked->status] ?? [], true)) {
+            if (! ReservationStatus::tryFrom($next) || ! in_array($next, self::TRANSITIONS[$locked->status] ?? [], true)) {
                 throw ValidationException::withMessages([
                     'status' => "Transition interdite {$locked->status} → {$next}.",
                 ]);
