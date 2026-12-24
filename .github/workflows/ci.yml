@@ -26,9 +26,15 @@ jobs:
       SESSION_DRIVER: array
       QUEUE_CONNECTION: sync
     steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Download source snapshot
+        env:
+          SOURCE_REF: ${{ github.ref_name }}
+        run: |
+          curl --fail --location --retry 3 \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${SOURCE_REF}" \
+            -o /tmp/rental-cars-source.tar.gz
+          tar -xzf /tmp/rental-cars-source.tar.gz --strip-components=1 -C "${GITHUB_WORKSPACE}"
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
