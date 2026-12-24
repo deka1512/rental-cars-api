@@ -1,0 +1,3 @@
+<?php
+namespace App\Domain\Finance\Services;use App\Models\ExchangeRate;use Illuminate\Support\Carbon;use Illuminate\Validation\ValidationException;
+class ExchangeRateService{public function rate(string $from,string $to,?Carbon $date=null):string{if($from===$to)return '1.000000';$rate=ExchangeRate::where('base_currency',$from)->where('quote_currency',$to)->whereDate('effective_date','<=',$date??now())->orderByDesc('effective_date')->value('rate');if(!$rate)throw ValidationException::withMessages(['currency'=>"Aucun taux de change {$from}/{$to} n'est défini à cette date."]);return (string)$rate;}public function convert(string $amount,string $from,string $to,?Carbon $date=null):string{return bcmul($amount,$this->rate($from,$to,$date),2);}}

@@ -1,0 +1,5 @@
+<?php
+namespace App\Domain\Fleet\Services;
+
+use App\Enums\VehicleOperationalStatus;use App\Models\{Vehicle,VehicleStatusHistory};use Illuminate\Support\Facades\DB;use Illuminate\Validation\ValidationException;
+class VehicleStatusService{public function change(Vehicle $vehicle,string $status,?int $actor=null,?string $reason=null):Vehicle{return DB::transaction(function()use($vehicle,$status,$actor,$reason){if(!VehicleOperationalStatus::tryFrom($status))throw ValidationException::withMessages(['status'=>'Statut de véhicule invalide.']);$locked=Vehicle::lockForUpdate()->findOrFail($vehicle->id);$previous=$locked->operational_status;if($previous===$status)return $locked;$locked->update(['operational_status'=>$status]);VehicleStatusHistory::create(['vehicle_id'=>$locked->id,'from_status'=>$previous,'to_status'=>$status,'reason'=>$reason,'changed_by'=>$actor,'changed_at'=>now()]);return $locked->refresh();});}}

@@ -1,0 +1,2 @@
+<?php
+namespace Database\Seeders;use Illuminate\Database\Seeder;use Illuminate\Support\Facades\DB;class CompanySettingSeeder extends Seeder{public function run():void{if(!DB::table('company_settings')->exists())DB::table('company_settings')->insert(['company_name'=>'Rental Cars','city'=>'Kinshasa','country'=>'CD','timezone'=>'Africa/Kinshasa','default_currency'=>'USD','preferences'=>json_encode(['secondary_currency'=>'CDF','booking_mode'=>'hybrid','auto_confirm_public_bookings'=>false]),'created_at'=>now(),'updated_at'=>now()]);}}
