@@ -1,0 +1,2 @@
+<?php
+namespace Database\Seeders;use Illuminate\Database\Seeder;use Illuminate\Support\Facades\DB;class ExpenseCategorySeeder extends Seeder{public function run():void{foreach(['Carburant','Entretien et réparation','Assurance','Taxes et documents','Chauffeurs','Nettoyage','Parking et péages','Administration','Marketing','Autres'] as $n)DB::table('expense_categories')->updateOrInsert(['name'=>$n],['is_active'=>true,'created_at'=>now(),'updated_at'=>now()]);}}

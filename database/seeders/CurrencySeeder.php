@@ -1,0 +1,2 @@
+<?php
+namespace Database\Seeders;use Illuminate\Database\Seeder;use Illuminate\Support\Facades\DB;class CurrencySeeder extends Seeder{public function run():void{foreach([['USD','Dollar américain','$'],['CDF','Franc congolais','FC']] as [$c,$n,$s])DB::table('currencies')->updateOrInsert(['code'=>$c],['name'=>$n,'symbol'=>$s,'decimal_places'=>2,'is_active'=>true,'created_at'=>now(),'updated_at'=>now()]);}}

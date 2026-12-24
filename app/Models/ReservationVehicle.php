@@ -1,0 +1,2 @@
+<?php
+namespace App\Models;use Illuminate\Database\Eloquent\Model;class ReservationVehicle extends Model{protected $fillable=['reservation_id','vehicle_id','vehicle_pricing_rule_id','pricing_snapshot','included_kilometers','base_amount','extras_amount','discount_amount','total_amount'];protected function casts():array{return ['pricing_snapshot'=>'array','base_amount'=>'decimal:2','extras_amount'=>'decimal:2','discount_amount'=>'decimal:2','total_amount'=>'decimal:2'];}}

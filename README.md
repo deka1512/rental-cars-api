@@ -1,18 +1,26 @@
 # Rental Cars API
 
-API REST de la plateforme de gestion de location automobile de Kinshasa.
+API REST Laravel 13 de gestion de location automobile pour Kinshasa.
 
-## Stack cible
+## Installation locale
 
-- Laravel 13 / PHP 8.4
-- MySQL 8
-- Laravel Sanctum
-- Spatie Laravel Permission
-- Spatie Laravel Activitylog
-- API versionnée sous `/api/v1`
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+# Créer la base MySQL location_voiture (utf8mb4)
+php artisan migrate
+php artisan db:seed
+php artisan serve
+```
 
-## Domaine
+Configurer MySQL 8 dans .env. Les migrations sont conçues pour MySQL ; SQLite n'est pas la cible de production.
 
-Entreprise unique et flotte propre, locations avec ou sans chauffeur, tarification par véhicule, devis/réservations hybrides, USD et CDF.
+## Packages
+Laravel Sanctum, Spatie Laravel Permission, Spatie Laravel Activitylog.
 
-> La fondation applicative est en cours de construction sur une branche dédiée. Voir `docs/architecture/overview.md`.
+## API
+Préfixe `/api/v1`. Auth Bearer Sanctum. Documentation : `docs/architecture`.
+
+## Important
+Ne pas exécuter `migrate:fresh` sur une base contenant des données métier. Créer un utilisateur administrateur via un seeder dédié ou commande sécurisée avant le déploiement.

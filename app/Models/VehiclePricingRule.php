@@ -1,0 +1,2 @@
+<?php
+namespace App\Models;use Illuminate\Database\Eloquent\Model;use Illuminate\Database\Eloquent\Relations\HasMany;class VehiclePricingRule extends Model{protected $fillable=['vehicle_id','name','rental_mode','currency_code','valid_from','valid_until','is_default','is_active'];protected function casts():array{return ['valid_from'=>'date','valid_until'=>'date','is_default'=>'boolean','is_active'=>'boolean'];}public function periods():HasMany{return $this->hasMany(PricingPeriod::class);}public function extras():HasMany{return $this->hasMany(PricingExtra::class);}}
