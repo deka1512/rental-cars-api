@@ -84,7 +84,7 @@ class PricingRuleController extends Controller
             if ($data['is_default'] ?? false) {
                 VehiclePricingRule::where('vehicle_id', $pricingRule->vehicle_id)
                     ->where('rental_mode', $pricingRule->rental_mode)
-                    ->whereKeyNot($pricingRule->id)
+                    ->where('id', '!=', $pricingRule->id)
                     ->update(['is_default' => false]);
             }
             $pricingRule->update($data);
